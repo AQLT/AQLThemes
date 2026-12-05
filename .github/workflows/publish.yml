@@ -20,7 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Jeton GitHub : sans lui, l'installation de TinyTeX interroge l'API GitHub
+      # en anonyme et peut être refusée (403, limite de requêtes partagée).
       - uses: quarto-dev/quarto-actions/setup@v2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tinytex: true
 
