@@ -71,6 +71,7 @@ aqlt:
   frametitle-text: black
   bullet: circle
   footer-title: false
+  nbsp: false
 ```
 
 In practice `primary` is often enough, because the other colours are derived from it.
@@ -89,6 +90,7 @@ LaTeX and CSS (`white`, `black`, `red`...).
 | `frametitle-text` | `black` | Slide titles |
 | `bullet` | `circle` | Bullet shape: `circle`, `square`, `triangle` or `diamond` (beamer only) |
 | `footer-title` | `false` | `true` shows a block at the bottom of the slides with the title (or the `footer:` text) |
+| `nbsp` | `false` | `true` adds non-breaking spaces (see below) |
 
 ### Document options
 
@@ -110,6 +112,25 @@ They can be overridden under `format:` like any Quarto option.
 | both | `slide-level: 3` |
 | `aqlt-beamer` | `pdf-engine: pdflatex`, `fontsize: 10pt`, `classoption: [xcolor=table, dvipsnames]` |
 | `aqlt-revealjs` | `width: 1280`, `height: 720`, `slide-number: c/t`, `center: false`, `transition: none` |
+
+## Non-breaking spaces
+
+With `aqlt: nbsp: true`, the `nbsp.lua` filter replaces a space by a non-breaking space so that a line never breaks:
+
+- between a number and a unit or symbol: `14 %`, `25 €`, `3 km`;
+- inside numbers written with spaces: `1 000`;
+- after `«` and before `»`, after some abbreviations (`p. 12`, `n° 3`, `M. Dupont`) and after an initial (`A. Quartier-la-Tente`);
+- with `lang: fr`, before `;`, `:`, `!` and `?` (narrow non-breaking space before `;`, `!`, `?`).
+  In LaTeX babel-french does not do it: Quarto loads babel with `shorthands=off`.
+
+Code and maths are left untouched. To use only this filter with another format (`pdf`, `html`...):
+
+```yaml
+filters:
+  - aqlt
+aqlt:
+  nbsp: true
+```
 
 ## Syntax shared by both formats
 

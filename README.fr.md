@@ -71,6 +71,7 @@ aqlt:
   frametitle-text: black
   bullet: circle
   footer-title: false
+  nbsp: false
 ```
 
 En pratique, `primary` suffit souvent, car les autres couleurs en dérivent.
@@ -89,6 +90,7 @@ Une couleur s'écrit en hexadécimal (`"#C8102E"`, `"#C21"`) ou avec un nom conn
 | `frametitle-text` | `black` | Titre des slides |
 | `bullet` | `circle` | Forme des puces : `circle`, `square`, `triangle` ou `diamond` (beamer uniquement) |
 | `footer-title` | `false` | `true` affiche en bas des slides un bloc avec le titre (ou le texte de `footer:`) |
+| `nbsp` | `false` | `true` ajoute des espaces insécables (voir plus bas) |
 
 ### Options du document
 
@@ -110,6 +112,25 @@ Elles se remplacent sous `format:` comme n'importe quelle option Quarto.
 | les deux | `slide-level: 3` |
 | `aqlt-beamer` | `pdf-engine: pdflatex`, `fontsize: 10pt`, `classoption: [xcolor=table, dvipsnames]` |
 | `aqlt-revealjs` | `width: 1280`, `height: 720`, `slide-number: c/t`, `center: false`, `transition: none` |
+
+## Espaces insécables
+
+Avec `aqlt: nbsp: true`, le filtre `nbsp.lua` remplace une espace par une espace insécable pour éviter un retour à la ligne :
+
+- entre un nombre et une unité ou un symbole : `14 %`, `25 €`, `3 km` ;
+- dans les nombres écrits avec des espaces : `1 000` ;
+- après `«` et avant `»`, après certaines abréviations (`p. 12`, `n° 3`, `M. Dupont`) et après une initiale (`A. Quartier-la-Tente`) ;
+- avec `lang: fr`, avant `;`, `:`, `!` et `?` (espace fine insécable avant `;`, `!`, `?`).
+  En LaTeX, babel-french ne le fait pas : Quarto charge babel avec `shorthands=off`.
+
+Le code et les formules ne sont pas modifiés. Pour n'utiliser que ce filtre avec un autre format (`pdf`, `html`...) :
+
+```yaml
+filters:
+  - aqlt
+aqlt:
+  nbsp: true
+```
 
 ## Syntaxe commune aux deux formats
 

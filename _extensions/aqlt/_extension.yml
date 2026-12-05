@@ -3,10 +3,15 @@ author: Alain Quartier-la-Tente
 version: 1.0.0
 quarto-required: ">=1.4.0"
 contributes:
+  # filters: [aqlt] dans un document d'un autre format (pdf, html...)
+  # pour n'utiliser que les espaces insécables
+  filters:
+    - nbsp.lua
   formats:
     common:
       slide-level: 3
       filters:
+        - nbsp.lua
         - aqlt.lua
     beamer:
       theme: aqlt
